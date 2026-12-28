@@ -1,0 +1,6 @@
+{
+  "name": "Berrywell — Berry Bowl",
+  "description": "Full-screen split-word smoothie bowl hero slider featuring Ruby, Peach, and Ube bowls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
