@@ -36,7 +36,7 @@ export default function App() {
         <MaggiHero onNavigate={navigate} />
       )}
       <BottomTabBar onNavigate={navigate} />
-      <PwaInstallModal />
+      {/* <PwaInstallModal /> */}
     </>
   );
 }
