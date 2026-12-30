@@ -4,6 +4,7 @@ import { QrPage } from './components/QrPage';
 import { StoryPage } from './components/StoryPage';
 import { MenuPage } from './components/MenuPage';
 import { BottomTabBar } from './components/BottomTabBar';
+import { PwaInstallModal } from './components/PwaInstallModal';
 
 export default function App() {
   const [pathname, setPathname] = useState(() =>
@@ -35,6 +36,7 @@ export default function App() {
         <MaggiHero onNavigate={navigate} />
       )}
       <BottomTabBar onNavigate={navigate} />
+      <PwaInstallModal />
     </>
   );
 }
