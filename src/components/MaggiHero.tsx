@@ -11,6 +11,7 @@ import { ProductInfo } from './ProductInfo';
 import { PurchaseBar } from './PurchaseBar';
 import { QuickConnectBar } from './QuickConnectBar';
 import { OfferShareCard } from './OfferShareCard';
+import { ZomatoPromoVideo } from './ZomatoPromoVideo';
 import { SplitWordStage } from './SplitWordStage';
 
 interface ActiveTransition {
@@ -514,7 +515,7 @@ export function MaggiHero({ onNavigate }: { onNavigate?: (to: string) => void })
     <main
       ref={heroRef}
       id="hero"
-      className="mk-hero relative h-[100svh] w-screen select-none overflow-hidden touch-pan-y"
+      className="mk-hero relative min-h-[100svh] md:h-[100svh] w-screen select-none overflow-y-auto md:overflow-hidden touch-pan-y"
     >
       <BackgroundLayers bgARef={bgARef} bgBRef={bgBRef} />
       <BrandLogo logoRef={logoRef} />
@@ -560,6 +561,7 @@ export function MaggiHero({ onNavigate }: { onNavigate?: (to: string) => void })
         />
 
         <OfferShareCard />
+        <ZomatoPromoVideo />
       </div>
     </main>
   );

@@ -16,9 +16,9 @@ export function BottomTabBar({ onNavigate }: BottomTabBarProps) {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="mk-bottom-tabs mt-auto pt-3"
+      className="mk-bottom-tabs fixed bottom-3 inset-x-4 z-50"
     >
-      <div className="grid grid-cols-4 gap-1.5 bg-black/25 backdrop-blur-md border border-white/20 rounded-2xl p-1.5 shadow-lg">
+      <div className="grid grid-cols-4 gap-1.5 bg-neutral-900/85 backdrop-blur-xl border border-white/20 rounded-2xl p-1.5 shadow-2xl">
         <button
           type="button"
           onClick={() => goTo('/')}

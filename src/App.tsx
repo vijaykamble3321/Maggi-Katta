@@ -4,6 +4,7 @@ import { QrPage } from './components/QrPage';
 import { StoryPage } from './components/StoryPage';
 import { MenuPage } from './components/MenuPage';
 import { BottomTabBar } from './components/BottomTabBar';
+import { PromoPopupModal } from './components/PromoPopupModal';
 import { PwaInstallModal } from './components/PwaInstallModal';
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
         <MaggiHero onNavigate={navigate} />
       )}
       <BottomTabBar onNavigate={navigate} />
+      <PromoPopupModal />
       {/* <PwaInstallModal /> */}
     </>
   );

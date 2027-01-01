@@ -15,6 +15,10 @@
   top: calc(156 * var(--u));
 }
 
+.mk-zomato-video {
+  display: none;
+}
+
 @font-face {
   font-family: "League Gothic";
   font-style: normal;
@@ -211,6 +215,12 @@ html.pre .mk-buy > * {
     top: calc(-150 * var(--f));
   }
 
+  .mk-hero {
+    height: auto !important;
+    min-height: 100svh;
+    overflow-y: auto !important;
+  }
+
   .mk-lower {
     display: flex;
     flex-direction: column;
@@ -232,6 +242,12 @@ html.pre .mk-buy > * {
 
   .mk-offer-card {
     display: block;
+  }
+
+  .mk-zomato-video {
+    display: block;
+    position: static;
+    width: 100%;
   }
 
   .mk-connect {
@@ -345,6 +361,12 @@ html.pre .mk-buy > * {
 
   .mk-stage {
     height: calc(590 * var(--f));
+  }
+
+  .mk-hero {
+    height: auto !important;
+    min-height: 100svh;
+    overflow-y: auto !important;
   }
 
   .mk-lower {
