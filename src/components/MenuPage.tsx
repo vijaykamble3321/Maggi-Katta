@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ChevronRight, Leaf, Clock, Zap } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Leaf, Clock, Zap, Plus, Minus, Send } from 'lucide-react';
 import masalaImg from '../assets/images/maggi_masala_big.png';
 import menuHeaderBowlImg from '../assets/images/menu-header-bowl.jpg';
 import cheeseImg from '../assets/images/maggi_cheese_big.png';
@@ -67,6 +67,53 @@ const CATEGORIES: { label: Category; image: string }[] = [
 
 export function MenuPage({ onBack }: MenuPageProps) {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [customerPhone, setCustomerPhone] = useState(
+    () => (typeof window !== 'undefined' ? localStorage.getItem('mk_user_phone') || '' : '')
+  );
+
+  const updateQty = (name: string, delta: number) => {
+    setCart((prev) => {
+      const nextQty = (prev[name] || 0) + delta;
+      if (nextQty <= 0) {
+        const copy = { ...prev };
+        delete copy[name];
+        return copy;
+      }
+      return { ...prev, [name]: nextQty };
+    });
+  };
+
+  const handlePhoneChange = (val: string) => {
+    setCustomerPhone(val);
+    try {
+      localStorage.setItem('mk_user_phone', val);
+    } catch {
+      // ignore
+    }
+  };
+
+  const cartItems = MENU_ITEMS.filter((item) => (cart[item.name] || 0) > 0);
+  const totalAmount = cartItems.reduce(
+    (sum, item) => sum + item.price * (cart[item.name] || 0),
+    0
+  );
+
+  const handleSendWhatsAppOrder = () => {
+    const lines = cartItems.map(
+      (item) => `• ${item.name} x${cart[item.name]} = ₹${item.price * cart[item.name]}`
+    );
+    const msg = [
+      '🍜 *New Maggi Katta Order*',
+      '',
+      ...lines,
+      '',
+      `💰 *Overall Total: ₹${totalAmount}/-*`,
+      `📞 *Customer No: ${customerPhone.trim() || 'Not provided'}*`,
+    ].join('\n');
+
+    window.open(`https://wa.me/918483022465?text=${encodeURIComponent(msg)}`, '_blank');
+  };
 
   const filteredItems =
     activeCategory === 'All'
@@ -164,18 +211,12 @@ export function MenuPage({ onBack }: MenuPageProps) {
         {/* White Rounded Menu Cards List */}
         <div className="space-y-2.5">
           {filteredItems.map((item) => {
-            const waText = encodeURIComponent(
-              `Hi Maggi Katta! I want to order: ${item.name} (₹${item.price})`
-            );
-            const waUrl = `https://wa.me/919999999999?text=${waText}`;
+            const qty = cart[item.name] || 0;
 
             return (
-              <a
+              <div
                 key={item.name}
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-2xl bg-white hover:bg-neutral-100 active:scale-[0.99] text-neutral-900 px-3.5 py-2.5 shadow-md transition-all"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-white text-neutral-900 px-3.5 py-2.5 shadow-md transition-all"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
@@ -202,14 +243,69 @@ export function MenuPage({ onBack }: MenuPageProps) {
                   <span className="text-sm sm:text-base font-extrabold text-neutral-900">
                     ₹{item.price}/-
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-amber-400 text-neutral-950 flex items-center justify-center shadow-sm">
-                    <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-                  </span>
+
+                  {qty === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => updateQty(item.name, 1)}
+                      aria-label={`Add ${item.name}`}
+                      className="w-8 h-8 rounded-full bg-amber-400 hover:bg-amber-300 text-neutral-950 flex items-center justify-center shadow-sm cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-1.5 bg-neutral-900 text-white rounded-full px-2 py-1">
+                      <button
+                        type="button"
+                        onClick={() => updateQty(item.name, -1)}
+                        className="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center cursor-pointer"
+                      >
+                        <Minus className="w-3 h-3" />
+                      </button>
+                      <span className="text-xs font-bold min-w-[14px] text-center">
+                        {qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateQty(item.name, 1)}
+                        className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 flex items-center justify-center cursor-pointer"
+                      >
+                        <Plus className="w-3 h-3" />
+                      </button>
+                    </div>
+                  )}
                 </div>
-              </a>
+              </div>
             );
           })}
         </div>
+
+        {/* WhatsApp Order Summary Bar */}
+        {cartItems.length > 0 && (
+          <div className="mt-5 rounded-2xl bg-neutral-900 border border-amber-400/40 p-4 shadow-2xl space-y-3">
+            <div className="flex items-center justify-between text-sm font-bold">
+              <span>{cartItems.length} item(s) selected</span>
+              <span className="text-amber-400 text-base">Overall Total: ₹{totalAmount}/-</span>
+            </div>
+
+            <input
+              type="tel"
+              value={customerPhone}
+              onChange={(e) => handlePhoneChange(e.target.value)}
+              placeholder="Enter your mobile number"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-800 border border-white/15 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+
+            <button
+              type="button"
+              onClick={handleSendWhatsAppOrder}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-white text-sm font-extrabold transition-all shadow-lg cursor-pointer"
+            >
+              <Send className="w-4 h-4" />
+              Send Order on WhatsApp (₹{totalAmount}/-)
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

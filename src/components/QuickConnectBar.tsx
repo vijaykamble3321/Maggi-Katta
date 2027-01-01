@@ -2,8 +2,8 @@ import { Instagram, MessageCircle, Phone } from 'lucide-react';
 
 const SOCIAL_LINKS = {
   instagram: 'https://instagram.com/maggikatta',
-  whatsapp: 'https://wa.me/919999999999?text=Hi%20Maggi%20Katta!%20I%20would%20like%20to%20place%20an%20order.',
-  phone: 'tel:+919999999999',
+  whatsapp: 'https://wa.me/918483022465?text=Hi%20Maggi%20Katta!%20I%20would%20like%20to%20place%20an%20order.',
+  phone: 'tel:+918483022465',
 };
 
 export function QuickConnectBar() {
